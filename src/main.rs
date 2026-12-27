@@ -6,16 +6,42 @@ struct Author {
     movies: u8,
 }
 
-struct Genre {
-    genre: String,
-    description: String,
+#[derive(Clone, Copy, Debug, PartialEq)]
+enum Genre {
+    Anime,
+    SciFi,
+    Tutorial,
+    Documentary,
+}
+
+impl Genre {
+    fn description(&self) -> &'static str {
+        match self {
+            Genre::Anime => "Tipo de película o animación gráfica en capítulos cortos.",
+            Genre::SciFi => "Historias basadas en ciencia, tecnología o futuros posibles.",
+            Genre::Tutorial => "Vídeos cortos en los que enseña una habilidad.",
+            Genre::Documentary => "Obras enfocadas en hechos o temas de la vida real.",
+        }
+    }
+}
+
+impl fmt::Display for Genre {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let label = match self {
+            Genre::Anime => "Anime",
+            Genre::SciFi => "Ciencia Ficción",
+            Genre::Tutorial => "Tutorial",
+            Genre::Documentary => "Documental",
+        };
+        write!(f, "{label}")
+    }
 }
 
 struct Movie {
     name: String,
     duration: u8,
     author: Rc<Author>,
-    genre: Rc<Genre>,
+    genre: Genre,
     year: u16,
 }
 
@@ -28,8 +54,8 @@ impl fmt::Display for Movie {
             self.author.name,
             self.author.movies,
             self.duration,
-            self.genre.genre,
-            self.genre.description,
+            self.genre,
+            self.genre.description(),
             self.year
         )
     }
@@ -44,30 +70,33 @@ fn main() {
         name: String::from("Karol T. Chavarro"),
         movies: 5,
     });
-    let animation: Rc<Genre> = Rc::new(Genre {
-        genre: String::from("Animation"),
-        description: String::from("Tipo de película o animación gráfica en capítulos cortos."),
-    });
     let movies: Vec<Movie> = vec![
         Movie {
             name: String::from("White nights"),
             duration: 90,
             author: Rc::clone(&fredyr_n),
-            genre: Rc::clone(&animation),
+            genre: Genre::Anime,
             year: 1995,
         },
         Movie {
             name: String::from("Biology one"),
             duration: 120,
             author: Rc::clone(&karol_chavarro),
-            genre: Rc::clone(&animation),
+            genre: Genre::Documentary,
             year: 2025,
         },
         Movie {
             name: String::from("Biology two"),
             duration: 90,
             author: Rc::clone(&karol_chavarro),
-            genre: Rc::clone(&animation),
+            genre: Genre::SciFi,
+            year: 2025,
+        },
+        Movie {
+            name: String::from("How to do maths"),
+            duration: 90,
+            author: Rc::clone(&karol_chavarro),
+            genre: Genre::Tutorial,
             year: 2025,
         },
     ];
