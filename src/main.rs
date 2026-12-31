@@ -12,6 +12,7 @@ enum Genre {
     SciFi,
     Tutorial,
     Documentary,
+    Other,
 }
 
 impl Genre {
@@ -21,6 +22,7 @@ impl Genre {
             Genre::SciFi => "Historias basadas en ciencia, tecnología o futuros posibles.",
             Genre::Tutorial => "Vídeos cortos en los que enseña una habilidad.",
             Genre::Documentary => "Obras enfocadas en hechos o temas de la vida real.",
+            Genre::Other => "Other genre, not in the list.",
         }
     }
 }
@@ -32,6 +34,7 @@ impl fmt::Display for Genre {
             Genre::SciFi => "Ciencia Ficción",
             Genre::Tutorial => "Tutorial",
             Genre::Documentary => "Documental",
+            Genre::Other => "Otro. No especificado.",
         };
         write!(f, "{label}")
     }
@@ -59,6 +62,10 @@ impl fmt::Display for Movie {
             self.year
         )
     }
+}
+
+fn find_movie<'a>(movies: &'a [Movie], title: &str) -> Option<&'a Movie> {
+    movies.iter().find(|movie: &&Movie| movie.name == title)
 }
 
 fn main() {
@@ -99,7 +106,18 @@ fn main() {
             genre: Genre::Tutorial,
             year: 2025,
         },
+        Movie {
+            name: String::from("The numbers"),
+            duration: 90,
+            author: Rc::clone(&karol_chavarro),
+            genre: Genre::Other,
+            year: 2025,
+        },
     ];
+    match find_movie(&movies, "Biology one") {
+        Some(movie) => println!("Información de la película: {movie}"),
+        None => println!("Esta película no está en el catálogo, prueba buscando otra.")
+    }
     for movie in movies {
         println!("{movie}");
     }
