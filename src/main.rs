@@ -115,7 +115,7 @@ fn main() {
         },
     ];
     match find_movie(&movies, "Biology one") {
-        Some(movie) => println!("Información de la película: {movie}"),
+        Some(movie) => println!("Película encontrada: {}, {} minutos, por: {}", movie.name, movie.duration, movie.author.name),
         None => println!("Esta película no está en el catálogo, prueba buscando otra.")
     }
     println!(">>>>MOVIE CATALOG<<<<");
