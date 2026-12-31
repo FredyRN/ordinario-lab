@@ -118,7 +118,8 @@ fn main() {
         Some(movie) => println!("Información de la película: {movie}"),
         None => println!("Esta película no está en el catálogo, prueba buscando otra.")
     }
-    for movie in movies {
-        println!("{movie}");
+    println!(">>>>MOVIE CATALOG<<<<");
+    for (index, movie) in movies.iter().enumerate() {
+        println!("{}. {movie}", index+1);
     }
 }
